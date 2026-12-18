@@ -9,6 +9,15 @@ All notable changes to MigMouse will be documented here.
 - Personalized touch calibration
 - Additional trackpad-style gestures
 
+## [0.1.4] - 2026-12-18
+
+### Fixed
+
+- Keep menu bar observation separate from live touch diagnostics so the Complete Setup submenu stays open while the mouse is in use
+- Stop publishing unchanged permission, device, and login-item status on every poll
+- Refresh permission status when returning to MigMouse and guide permission requests to one System Settings pane at a time
+- Add permission recovery guidance and a restart action to the main settings tab
+
 ## [0.1.3] - 2026-12-18
 
 ### Changed
@@ -58,7 +67,8 @@ All notable changes to MigMouse will be documented here.
 - Localizations for 12 languages
 - Gesture-recognizer unit tests
 
-[Unreleased]: https://github.com/Eric-kbo/migMouse/compare/v0.1.3...HEAD
+[Unreleased]: https://github.com/Eric-kbo/migMouse/compare/v0.1.4...HEAD
+[0.1.4]: https://github.com/Eric-kbo/migMouse/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/Eric-kbo/migMouse/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/Eric-kbo/migMouse/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/Eric-kbo/migMouse/compare/v0.1.0...v0.1.1

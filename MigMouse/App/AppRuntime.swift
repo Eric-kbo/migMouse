@@ -2,6 +2,7 @@ import AppKit
 import Combine
 import Darwin
 import Foundation
+import OSLog
 import ServiceManagement
 
 @MainActor
@@ -42,7 +43,9 @@ final class AppRuntime: ObservableObject {
     private var pinchRecognizer: PinchGestureRecognizer
     private var permissionTimer: Timer?
     private var workspaceObservers: [NSObjectProtocol] = []
+    private var applicationObservers: [NSObjectProtocol] = []
     private var restartScheduled = false
+    private static let permissionLog = Logger(subsystem: "com.zhouxingbang.MigMouse", category: "Permissions")
 
     init() {
         let configuration = Self.loadConfiguration()
@@ -64,10 +67,12 @@ final class AppRuntime: ObservableObject {
         workspaceObservers.forEach {
             NSWorkspace.shared.notificationCenter.removeObserver($0)
         }
+        applicationObservers.forEach { NotificationCenter.default.removeObserver($0) }
     }
 
     func start() {
-        permissionState = PermissionManager.currentState()
+        refreshPermissions()
+        Self.permissionLog.info("Input permissions: listen=\(self.permissionState.canListen), post=\(self.permissionState.canPost)")
         _ = systemEvents.start()
         startBridgeIfNeeded()
 
@@ -75,7 +80,7 @@ final class AppRuntime: ObservableObject {
         permissionTimer = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { [weak self] _ in
             Task { @MainActor in
                 guard let self else { return }
-                self.permissionState = PermissionManager.currentState()
+                self.refreshPermissions()
                 if self.permissionState.canListen {
                     _ = self.systemEvents.start()
                 }
@@ -91,6 +96,13 @@ final class AppRuntime: ObservableObject {
 
     func requestPermissions() {
         PermissionManager.request()
+    }
+
+    private func refreshPermissions() {
+        let state = PermissionManager.currentState()
+        guard state != permissionState else { return }
+        permissionState = state
+        Self.permissionLog.info("Input permissions changed: listen=\(state.canListen), post=\(state.canPost)")
     }
 
     func sendTestClick() {
@@ -191,8 +203,12 @@ final class AppRuntime: ObservableObject {
     }
 
     private func refreshBridgeStatus() {
-        deviceStatus = bridge.statusMessage
-        activeDeviceCount = bridge.activeDeviceCount
+        if deviceStatus != bridge.statusMessage {
+            deviceStatus = bridge.statusMessage
+        }
+        if activeDeviceCount != bridge.activeDeviceCount {
+            activeDeviceCount = bridge.activeDeviceCount
+        }
     }
 
     private func startBridgeIfNeeded() {
@@ -219,6 +235,20 @@ final class AppRuntime: ObservableObject {
             }
         }
         workspaceObservers.append(wakeObserver)
+        let activationObserver = NotificationCenter.default.addObserver(
+            forName: NSApplication.didBecomeActiveNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor in
+                guard let self else { return }
+                self.refreshPermissions()
+                if self.permissionState.canListen {
+                    _ = self.systemEvents.start()
+                }
+            }
+        }
+        applicationObservers.append(activationObserver)
     }
 
     private func restartApplication() {
@@ -295,8 +325,10 @@ final class AppRuntime: ObservableObject {
 
     private func refreshLaunchAtLoginStatus() {
         let status = SMAppService.mainApp.status
-        launchAtLoginEnabled = status == .enabled
-        launchAtLoginRequiresApproval = status == .requiresApproval
+        let enabled = status == .enabled
+        let requiresApproval = status == .requiresApproval
+        if launchAtLoginEnabled != enabled { launchAtLoginEnabled = enabled }
+        if launchAtLoginRequiresApproval != requiresApproval { launchAtLoginRequiresApproval = requiresApproval }
     }
 
     private func saveConfiguration() {

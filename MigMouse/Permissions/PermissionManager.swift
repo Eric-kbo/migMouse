@@ -1,4 +1,5 @@
 import ApplicationServices
+import AppKit
 import CoreGraphics
 import Foundation
 
@@ -22,9 +23,20 @@ enum PermissionManager {
     }
 
     static func request() {
-        _ = CGRequestListenEventAccess()
-        _ = CGRequestPostEventAccess()
-        let options = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary
-        _ = AXIsProcessTrustedWithOptions(options)
+        // Ask for one missing permission at a time. Several simultaneous TCC
+        // requests can switch Settings panes before the user finishes granting.
+        let state = currentState()
+        let pane: String
+        if !state.canPost {
+            let options = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary
+            _ = AXIsProcessTrustedWithOptions(options)
+            pane = "Privacy_Accessibility"
+        } else {
+            if !state.canListen { _ = CGRequestListenEventAccess() }
+            pane = "Privacy_ListenEvent"
+        }
+        if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?\(pane)") {
+            NSWorkspace.shared.open(url)
+        }
     }
 }

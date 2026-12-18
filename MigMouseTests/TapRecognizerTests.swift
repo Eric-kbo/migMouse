@@ -1,3 +1,4 @@
+import Combine
 import XCTest
 @testable import MigMouse
 
@@ -173,6 +174,64 @@ final class TapRecognizerTests: XCTestCase {
             majorAxis: 8,
             minorAxis: 6
         )
+    }
+}
+
+@MainActor
+final class MenuBarModelTests: XCTestCase {
+    func testLiveTouchesAndCountersDoNotRebuildTheMenu() {
+        let runtime = AppRuntime()
+        let model = MenuBarModel(runtime: runtime)
+        var updates = 0
+        let subscription = model.$state.dropFirst().sink { _ in updates += 1 }
+        let touch = TouchContact(
+            id: 1, stage: 4, position: CGPoint(x: 0.5, y: 0.5),
+            velocity: .zero, totalPressure: 1, pressure: 1, majorAxis: 8, minorAxis: 6
+        )
+
+        for frame in 0..<240 {
+            runtime.currentContacts = frame.isMultiple(of: 2) ? [touch] : []
+            runtime.recognizedTapCount = frame
+            runtime.postedClickCount = frame
+            runtime.recognizedPinchCount = frame
+            runtime.lastRejectionReason = .moved
+        }
+
+        XCTAssertEqual(updates, 0, "Live mouse frames must not dismiss the tracking submenu")
+        withExtendedLifetime(subscription) {}
+    }
+
+    func testRepeatedStatusPollsDoNotRebuildTheMenu() {
+        let runtime = AppRuntime()
+        let model = MenuBarModel(runtime: runtime)
+        let initial = model.state
+        var updates = 0
+        let subscription = model.$state.dropFirst().sink { _ in updates += 1 }
+
+        for _ in 0..<20 {
+            runtime.permissionState = initial.permissionState
+            runtime.activeDeviceCount = initial.activeDeviceCount
+            runtime.deviceStatus = initial.deviceStatus
+            runtime.enabled = initial.enabled
+        }
+
+        XCTAssertEqual(updates, 0)
+        withExtendedLifetime(subscription) {}
+    }
+
+    func testMenuStillTracksPermissionsDevicesAndEnabledState() {
+        let runtime = AppRuntime()
+        runtime.permissionState = PermissionState(canListen: false, canPost: false)
+        let model = MenuBarModel(runtime: runtime)
+
+        runtime.permissionState = PermissionState(canListen: true, canPost: true)
+        XCTAssertTrue(model.state.permissionState.isReady)
+        runtime.activeDeviceCount = 1
+        XCTAssertEqual(model.state.activeDeviceCount, 1)
+        runtime.deviceStatus = "Magic Mouse active"
+        XCTAssertEqual(model.state.deviceStatus, "Magic Mouse active")
+        runtime.enabled = false
+        XCTAssertFalse(model.state.enabled)
     }
 }
 

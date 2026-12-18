@@ -63,3 +63,4 @@
 "open_login_item_settings"="Anmeldeobjekte öffnen";
 "restarting"="MigMouse wird neu gestartet…";
 "restart_failed"="MigMouse konnte nicht neu gestartet werden";
+"permission_repair_hint" = "Beenden und öffnen Sie MigMouse nach der Freigabe erneut. Ist der Zugriff trotz Freigabe nicht verfügbar, entfernen Sie die alten MigMouse-Einträge unter Bedienungshilfen und Eingabeüberwachung, fügen Sie die aktuelle App aus Programme hinzu und erlauben Sie den Zugriff erneut. Signaturänderungen oder Ad-hoc-Updates können frühere Freigaben ungültig machen.";

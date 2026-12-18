@@ -63,3 +63,4 @@
 "open_login_item_settings" = "Open Login Items";
 "restarting" = "Restarting MigMouse…";
 "restart_failed" = "MigMouse could not restart";
+"permission_repair_hint" = "After granting access, quit and reopen MigMouse. If access is already enabled but still unavailable, remove the old MigMouse entries from Accessibility and Input Monitoring, add this app from Applications, and grant access again. Changing signatures or updating an ad hoc build can invalidate previous grants.";

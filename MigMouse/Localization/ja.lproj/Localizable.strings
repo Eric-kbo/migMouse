@@ -63,3 +63,4 @@
 "open_login_item_settings" = "ログイン項目を開く";
 "restarting" = "MigMouseを再起動しています…";
 "restart_failed" = "MigMouseを再起動できませんでした";
+"permission_repair_hint" = "許可後は MigMouse を終了して開き直してください。許可済みでも利用できない場合は、「アクセシビリティ」と「入力監視」から古い MigMouse を削除し、「アプリケーション」内の現在のアプリを追加して再度許可してください。署名の変更やアドホック版の更新で、以前の許可が無効になる場合があります。";

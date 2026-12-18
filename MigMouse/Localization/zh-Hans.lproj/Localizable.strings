@@ -63,3 +63,4 @@
 "open_login_item_settings" = "打开登录项设置";
 "restarting" = "正在重新启动 MigMouse…";
 "restart_failed" = "MigMouse 无法重新启动";
+"permission_repair_hint" = "授权后请退出并重新打开 MigMouse。如果系统设置已开启权限，但这里仍未就绪，请在“辅助功能”和“输入监控”中删除旧 MigMouse 条目，再添加“应用程序”中的当前版本并重新授权。更换签名或更新临时签名版可能使旧授权失效。";

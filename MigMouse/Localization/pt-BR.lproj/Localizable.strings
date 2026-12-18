@@ -63,3 +63,4 @@
 "open_login_item_settings"="Abrir Itens de Início";
 "restarting"="Reiniciando o MigMouse…";
 "restart_failed"="Não foi possível reiniciar o MigMouse";
+"permission_repair_hint" = "Após autorizar, encerre e reabra o MigMouse. Se o acesso continuar indisponível, remova as entradas antigas do MigMouse em Acessibilidade e Monitoramento de Entrada, adicione o app atual de Aplicativos e autorize novamente. Alterar a assinatura ou atualizar uma versão ad hoc pode invalidar permissões anteriores.";

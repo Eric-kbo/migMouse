@@ -2,16 +2,16 @@ import SwiftUI
 
 @main
 struct MigMouseApp: App {
-    @StateObject private var runtime = AppRuntime()
+    @StateObject private var menuModel = MenuBarModel(runtime: AppRuntime())
 
     var body: some Scene {
-        MenuBarExtra("MigMouse", systemImage: runtime.enabled ? "computermouse.fill" : "computermouse") {
-            MenuBarContent(runtime: runtime)
+        MenuBarExtra("MigMouse", systemImage: menuModel.state.enabled ? "computermouse.fill" : "computermouse") {
+            MenuBarContent(model: menuModel)
         }
         .menuBarExtraStyle(.menu)
 
         Settings {
-            SettingsView(runtime: runtime)
+            SettingsView(runtime: menuModel.runtime)
         }
         .defaultSize(width: 620, height: 600)
     }

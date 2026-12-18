@@ -15,6 +15,13 @@ Install (macOS 14 or later)
    entries from both permission lists and add the new app again.
 
 Signature changes between ad hoc builds may require granting permissions again.
+If the old entries remain enabled but MigMouse still reports missing access,
+quit MigMouse and reset only its affected grants in Terminal:
+  tccutil reset Accessibility com.zhouxingbang.MigMouse
+  tccutil reset ListenEvent com.zhouxingbang.MigMouse
+Then reopen /Applications/MigMouse.app, grant access to the current app in
+System Settings, and quit and reopen it once more. These commands do not grant
+access automatically and do not reset other applications' permissions.
 Managed Macs can prohibit Open Anyway; contact the administrator in that case.
 If macOS reports malware or that the app will damage your computer, stop and
 report the warning instead of overriding it. A damaged app should be downloaded
@@ -34,6 +41,13 @@ again from the project's release page.
 临时签名版更新后可能需要重新授权。受管理的 Mac 可能不允许“仍要打开”，
 此时请联系管理员。如果系统明确提示恶意软件或会损坏电脑，请停止并反馈，
 不要强行绕过；如果提示应用已损坏，请先从项目发布页重新下载。
+
+如果旧条目已开启但应用仍显示缺少权限，请先退出 MigMouse，在终端运行：
+  tccutil reset Accessibility com.zhouxingbang.MigMouse
+  tccutil reset ListenEvent com.zhouxingbang.MigMouse
+然后打开 /Applications/MigMouse.app，在系统设置中为当前版本重新授权，
+最后退出并重新打开。这两条命令只重置 MigMouse 的对应授权，不会自动授予
+权限，也不会重置其他应用的权限。
 
 Apple installation guidance / Apple 安装说明:
 https://support.apple.com/en-us/102445

@@ -16,6 +16,18 @@ struct SettingsView: View {
     private var pointAndClick: some View {
         Form {
             Section {
+                Text(permissionDetail)
+                HStack {
+                    Button(L10n.text("grant_permissions")) { runtime.requestPermissions() }
+                    Button(L10n.text("reconnect")) { runtime.restartDeviceDiscovery() }
+                }
+            } header: {
+                Text(L10n.text("input_permissions"))
+            } footer: {
+                Text(L10n.text("permission_repair_hint"))
+            }
+
+            Section {
                 Toggle(L10n.text("tap_to_click"), isOn: binding(\.tapToClickEnabled))
                 Toggle(L10n.text("pinch_to_zoom"), isOn: binding(\.pinchToZoomEnabled))
                 Toggle(L10n.text("secondary_tap"), isOn: binding(\.secondaryTapEnabled))
@@ -137,19 +149,8 @@ struct SettingsView: View {
             HStack {
                 Button(L10n.text("test_left_click")) { runtime.sendTestClick() }
                 Spacer()
-                Menu {
-                    Button(L10n.text("request_permissions")) { runtime.requestPermissions() }
-                    Button(L10n.text("reconnect")) { runtime.restartDeviceDiscovery() }
-                } label: {
-                    Label(
-                        runtime.permissionState.isReady
-                            ? L10n.text("more_actions")
-                            : L10n.text("complete_setup"),
-                        systemImage: runtime.permissionState.isReady
-                            ? "ellipsis.circle"
-                            : "exclamationmark.triangle"
-                    )
-                }
+                Button(L10n.text("request_permissions")) { runtime.requestPermissions() }
+                Button(L10n.text("reconnect")) { runtime.restartDeviceDiscovery() }
             }
         }
     }

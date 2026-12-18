@@ -25,6 +25,8 @@ Follow the source-distribution requirements under **Publish** for ad hoc builds 
 
 Neither an Apple Development certificate nor a self-signed certificate replaces Developer ID for notarization. Obtaining a new Developer ID certificate requires Apple Developer Program membership and an authorized account. Do not reuse a revoked identity or assume that an old stapled ticket restores its validity.
 
+Changing from Developer ID to ad hoc signing changes the app's code identity even when its bundle identifier and installation path stay the same. Old Accessibility or Input Monitoring entries can remain enabled in System Settings while TCC rejects the current binary. If logs report `Failed to match existing code requirement` for MigMouse, quit all copies, use the app-scoped reset commands in [INSTALL-ADHOC.txt](INSTALL-ADHOC.txt), then let the user grant access to the installed version and relaunch it. Do not reset all applications, edit the TCC database, or pretend that a successful signature integrity check proves that privacy permissions have been granted.
+
 ## Prerequisites
 
 - An active Apple Developer Program membership
