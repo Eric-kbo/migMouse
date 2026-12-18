@@ -1,0 +1,46 @@
+MigMouse — ad hoc build / 临时签名版
+
+This build does not require an Apple developer account to produce. Its ad hoc
+signature checks file integrity but does not verify the publisher's identity.
+It is not signed with Developer ID and has not been notarized by Apple.
+
+Install (macOS 14 or later)
+1. Quit any running copy of MigMouse.
+2. Unzip the download and move MigMouse.app to Applications.
+3. Open MigMouse once. If macOS blocks it because the developer cannot be
+   verified, open System Settings > Privacy & Security and choose Open Anyway
+   for MigMouse, then confirm. Only approve a download you trust.
+4. Grant Accessibility and Input Monitoring access, then quit and reopen it.
+   When replacing an older signed build, you may need to remove the old MigMouse
+   entries from both permission lists and add the new app again.
+
+Signature changes between ad hoc builds may require granting permissions again.
+Managed Macs can prohibit Open Anyway; contact the administrator in that case.
+If macOS reports malware or that the app will damage your computer, stop and
+report the warning instead of overriding it. A damaged app should be downloaded
+again from the project's release page.
+
+此版本无需开发者账号即可构建，使用临时签名（ad hoc）。签名只能校验文件
+完整性，不能证明发布者身份；此包没有 Developer ID 签名，也没有 Apple 公证。
+
+安装方法（macOS 14 及以上）
+1. 退出已运行的 MigMouse。
+2. 解压下载文件，将 MigMouse.app 移入“应用程序”。
+3. 先打开一次。如果系统因无法验证开发者而阻止打开，请前往“系统设置”>
+   “隐私与安全性”，找到 MigMouse，点击“仍要打开”并确认。仅对可信来源操作。
+4. 授予“辅助功能”和“输入监控”权限，退出后重新打开。
+   从旧签名版升级时，可能需要在这两个权限列表中删除旧条目，再添加新应用。
+
+临时签名版更新后可能需要重新授权。受管理的 Mac 可能不允许“仍要打开”，
+此时请联系管理员。如果系统明确提示恶意软件或会损坏电脑，请停止并反馈，
+不要强行绕过；如果提示应用已损坏，请先从项目发布页重新下载。
+
+Apple installation guidance / Apple 安装说明:
+https://support.apple.com/en-us/102445
+
+Project releases / 项目发布页:
+https://github.com/Eric-kbo/migMouse/releases
+
+License: GNU AGPL v3.0 only. The license is included inside the app at
+Contents/Resources/LICENSE. Distributors must also provide the matching source;
+see the project's docs/RELEASING.md.

@@ -6,6 +6,14 @@ ROOT_DIR="${0:A:h:h}"
 PROJECT_PATH="$ROOT_DIR/MigMouse.xcodeproj"
 SCHEME="MigMouse"
 TEAM_ID="${MIGMOUSE_TEAM_ID:-W7QQ8937A7}"
+# Fail before tests, archive creation, or removal of existing release artifacts.
+if ! security find-identity -v -p codesigning | \
+  awk -v team="($TEAM_ID)" '/"Developer ID Application:/ && index($0, team) { found = 1 } END { exit !found }'; then
+  echo "No valid Developer ID Application identity for team $TEAM_ID." >&2
+  echo "Restore an authorized Developer ID identity, or run ./scripts/release_adhoc.sh" >&2
+  echo "for a non-notarized build requiring users to approve Open Anyway." >&2
+  exit 1
+fi
 PLIST_PATH="$ROOT_DIR/MigMouse/Supporting/Info.plist"
 VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$PLIST_PATH")"
 BUILD="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$PLIST_PATH")"

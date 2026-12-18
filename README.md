@@ -41,9 +41,14 @@ Magic Mouse has an excellent multi-touch surface, yet macOS does not offer the t
 
 ## Download and install
 
-Download the latest `MigMouse-v*.zip` from [GitHub Releases](https://github.com/Eric-kbo/migMouse/releases), unzip it, and move `MigMouse.app` to Applications. Releases are signed with Developer ID and notarized by Apple, so they open normally without using **Open Anyway**.
+Download a ZIP from [GitHub Releases](https://github.com/Eric-kbo/migMouse/releases), unzip it, and move `MigMouse.app` to Applications. Check that release's notes for its signing status:
 
-On first launch, macOS still asks you to grant Accessibility and Input Monitoring access. These privacy permissions are required for MigMouse to read Magic Mouse touches and emit clicks; quit and reopen MigMouse after granting them.
+- `MigMouse-v<VERSION>-adhoc.zip` is an ad hoc build produced without a developer account and is not Apple-notarized. If macOS blocks the first launch, go to **System Settings → Privacy & Security** and choose **Open Anyway** for MigMouse. See the included `INSTALL.txt` or the [installation instructions](docs/INSTALL-ADHOC.txt).
+- Only builds with a valid Developer ID signature and Apple notarization open normally. Replace older builds whose signing certificate has been revoked.
+
+On first launch, macOS still asks you to grant Accessibility and Input Monitoring access. These privacy permissions are required for MigMouse to read Magic Mouse touches and emit clicks; quit and reopen MigMouse after granting them. After changing signatures or updating an ad hoc build, you may need to remove the old permission entries and add the new app again.
+
+Maintainers without a developer account can run `./scripts/release_adhoc.sh` to create an ad hoc package. It does not replace an Apple-issued certificate and notarization.
 
 ## Build and run
 

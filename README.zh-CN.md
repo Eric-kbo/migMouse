@@ -40,9 +40,14 @@ Magic Mouse 有一整块出色的多点触控表面，但 macOS 没有给它提�
 
 ## 下载与安装
 
-从 [GitHub Releases](https://github.com/Eric-kbo/migMouse/releases) 下载最新的 `MigMouse-v*.zip`，解压后把 `MigMouse.app` 移入“应用程序”。发布包已经过 Developer ID 签名和 Apple 公证，可以正常双击打开，不需要在“隐私与安全性”中点击“仍要打开”。
+从 [GitHub Releases](https://github.com/Eric-kbo/migMouse/releases) 下载 ZIP，解压后把 `MigMouse.app` 移入“应用程序”。请查看对应版本的发布说明确认签名状态：
 
-首次启动时，macOS 仍会要求授予“辅助功能”和“输入监控”权限。这是 MigMouse 读取 Magic Mouse 触摸并产生点击所必需的系统隐私权限；授权完成后退出并重新打开 MigMouse 即可。
+- `MigMouse-v<VERSION>-adhoc.zip` 是无需开发者账号构建的临时签名版，没有 Apple 公证。首次打开被系统阻止时，前往“系统设置 → 隐私与安全性”，找到 MigMouse 并点击“仍要打开”。详见包内 `INSTALL.txt` 或[安装说明](docs/INSTALL-ADHOC.txt)。
+- 只有使用有效 Developer ID 签名并通过 Apple 公证的包，才支持正常双击打开。证书被吊销的旧包需要替换，不能继续按已公证包安装。
+
+首次启动时，macOS 仍会要求授予“辅助功能”和“输入监控”权限。这是 MigMouse 读取 Magic Mouse 触摸并产生点击所必需的系统隐私权限；授权完成后退出并重新打开 MigMouse 即可。更换签名或更新临时签名版后，可能需要删除权限列表里的旧条目，再添加新应用。
+
+维护者没有开发者账号时，可以运行 `./scripts/release_adhoc.sh` 生成临时签名包；它不能替代 Apple 官方证书和公证。
 
 ## 构建与运行
 

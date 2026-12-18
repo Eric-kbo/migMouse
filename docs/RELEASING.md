@@ -1,6 +1,29 @@
 # Releasing MigMouse
 
-MigMouse is distributed outside the Mac App Store as a Developer ID signed and Apple-notarized application.
+MigMouse is distributed outside the Mac App Store. Use Developer ID signing and Apple notarization when an authorized signing identity is available. An explicitly labeled ad hoc build is also supported when no developer account is available; users must approve its first launch manually.
+
+## Without a developer account
+
+```sh
+./scripts/release_adhoc.sh
+```
+
+This runs the unit tests, builds for Apple silicon and Intel without requesting an Apple account, applies an ad hoc signature, checks both architectures and the bundled license, and verifies the ZIP after extraction. Outputs are kept separate from notarized artifacts:
+
+```text
+dist/v<VERSION>-adhoc/MigMouse-v<VERSION>-adhoc.zip
+dist/v<VERSION>-adhoc/MigMouse-v<VERSION>-adhoc.zip.sha256
+```
+
+The ZIP includes bilingual `INSTALL.txt` instructions. Describe it as **ad hoc signed, not notarized** in release notes and include the [installation instructions](INSTALL-ADHOC.txt). An ad hoc signature verifies integrity, not publisher identity, and will not pass the Developer ID Gatekeeper checks below. Changing to this signature, and subsequent ad hoc updates, may require users to remove and re-add Accessibility and Input Monitoring permissions. Managed Macs may disallow manual approval.
+
+Follow the source-distribution requirements under **Publish** for ad hoc builds as well. Do not replace an existing notarized asset with an ad hoc package under the same filename.
+
+## Expired or revoked certificates
+
+[Apple documents](https://developer.apple.com/help/account/certificates/create-developer-id-certificates) that an expired membership or certificate does not normally prevent installation of an app correctly signed while its Developer ID certificate was valid. A **revoked** Developer ID certificate prevents installation and launch. Inspect a failing app with `codesign --verify --deep --strict --verbose=2`: `CSSMERR_TP_CERT_REVOKED` means revocation, not expiration.
+
+Neither an Apple Development certificate nor a self-signed certificate replaces Developer ID for notarization. Obtaining a new Developer ID certificate requires Apple Developer Program membership and an authorized account. Do not reuse a revoked identity or assume that an old stapled ticket restores its validity.
 
 ## Prerequisites
 
@@ -26,7 +49,7 @@ dist/v<VERSION>/MigMouse-v<VERSION>.zip
 dist/v<VERSION>/MigMouse-v<VERSION>.zip.sha256
 ```
 
-Do not publish an artifact unless all three checks succeed:
+For a Developer ID release, do not publish an artifact unless all three checks succeed:
 
 - `codesign --verify --deep --strict`
 - `spctl` reports `accepted` and `source=Notarized Developer ID`
@@ -40,4 +63,4 @@ For releases under AGPL-3.0-only, provide the complete corresponding source for 
 
 The app bundle includes the license text at `MigMouse.app/Contents/Resources/LICENSE`; retain it when packaging the app, along with the copyright information and required notices. If a modified version supports remote user interaction over a computer network, section 13 also requires prominently offering those users free access to that version's corresponding source. Earlier releases published under MIT retain their original license and permissions.
 
-Download the ZIP from GitHub again and repeat the signature, Gatekeeper, stapler, and checksum checks on the downloaded artifact. Also verify that the bundled `LICENSE` matches the release tag and that the linked source archive can be downloaded.
+Download the ZIP from GitHub again and repeat the signature and checksum checks on the downloaded artifact. For Developer ID releases, also repeat the Gatekeeper and stapler checks; ad hoc builds are not expected to pass those checks. Verify that the bundled `LICENSE` matches the release tag and that the linked source archive can be downloaded.

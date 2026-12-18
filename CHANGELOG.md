@@ -4,15 +4,18 @@ All notable changes to MigMouse will be documented here.
 
 ## [Unreleased]
 
-### Changed
-
-- Switch from MIT to GNU AGPL v3.0 only (`AGPL-3.0-only`) for this revision and later; earlier MIT releases retain their original license and permissions
-- Include the license text in the app bundle and update documentation, contribution terms, and app copyright information
-
 ### Planned
 
 - Personalized touch calibration
 - Additional trackpad-style gestures
+
+## [0.1.3] - 2026-12-18
+
+### Changed
+
+- Add a separate ad hoc release script and bilingual installation instructions for maintainers without an Apple developer account; check Developer ID availability before starting a notarized release
+- Switch from MIT to GNU AGPL v3.0 only (`AGPL-3.0-only`) for this revision and later; earlier MIT releases retain their original license and permissions
+- Include the license text in the app bundle and update documentation, contribution terms, and app copyright information
 
 ## [0.1.2] - 2026-08-26
 
@@ -55,7 +58,8 @@ All notable changes to MigMouse will be documented here.
 - Localizations for 12 languages
 - Gesture-recognizer unit tests
 
-[Unreleased]: https://github.com/Eric-kbo/migMouse/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/Eric-kbo/migMouse/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/Eric-kbo/migMouse/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/Eric-kbo/migMouse/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/Eric-kbo/migMouse/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/Eric-kbo/migMouse/releases/tag/v0.1.0
